@@ -1,11 +1,12 @@
-typedef struct Node{
+
+class Solution {
+public:
+    typedef struct Node{
         char ch;
         bool isEnd;
         map<char,Node *>child;
         Node(char c, bool end=false):ch(c),isEnd(end){}
     }Node;
-class Solution {
-public:
     void builder(Node *root, string &s, int n){
         if(n>=s.length())
         {
@@ -22,7 +23,10 @@ public:
     }
     pair<string,int>dfs(Node *root){
         if(!root->isEnd)
+        {
+            delete root;
             return {"",0};
+        }
         string ans;
         int len=0;
         pair<string,int>temp;
@@ -37,6 +41,7 @@ public:
         if(root->ch)
             ans=root->ch + ans;
         len++;
+        delete root;
         return {ans,len};
     }
     string longestWord(vector<string>& words) {
